@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.aegis.gapterm'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.aegis.gapterm'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        buildConfigField "String", "TOKEN", "\"${System.getenv('APP_TOKEN') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies { implementation 'com.squareup.okhttp3:okhttp:4.12.0' }
